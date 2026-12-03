@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MIRA learns adaptive visual token usage: selecting when and which continuous visual tokens to use within multimodal reasoning.">
+  <meta name="theme-color" content="#ffffff">
+  <title>MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="hero container">
+      <h1><span class="project-name">MIRA:</span> Multimodal Interleaved Reasoning<br class="title-break"> with Adaptive Visual Tokens</h1>
+      <p class="hero-summary">Learning <strong>when</strong> and <strong>which visual tokens</strong> to use during reasoning.</p>
+      <div class="publication-links">
+        <span class="code-button coming-soon" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg><span>arXiv · Coming soon</span></span>
+        <span class="code-button coming-soon" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg><span>Code · Coming soon</span></span>
+      </div>
+    </header>
+
+    <section class="teaser container" aria-label="MIRA overview">
+      <figure>
+        <button class="figure-button" data-zoom="assets/teaser.webp" aria-label="Enlarge the adaptive visual token usage overview">
+          <img src="assets/teaser.webp" width="3000" height="1179" alt="A camera-distance question illustrates adaptive visual token usage: MIRA selects depth tokens, while the fixed DINO and segmentation pattern in the comparison leads to an incorrect answer." fetchpriority="high">
+          <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+        </button>
+        <figcaption class="teaser-caption"><strong>Adaptive visual token usage.</strong> MIRA dynamically selects task-relevant visual tokens and interleaves them with text reasoning. The choice of visual evidence follows the question.</figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract" class="section prose-width">
+      <h2>Abstract</h2>
+      <p>Vision-Language Models (VLMs) have demonstrated remarkable semantic understanding. Yet, their reliance on discrete linguistic tokens fundamentally bottlenecks performance on vision-centric tasks that demand fine-grained perceptual understanding, such as spatial localization, depth estimation, and detailed visual recognition. Recent advances in latent reasoning attempt to mitigate this by operating in continuous spaces. However, current latent methods either lack meaningful visual representations or adopt fixed reasoning templates that generate a predetermined set of visual tokens regardless of the input task. To overcome these limitations, we propose <strong>MIRA</strong> (<strong>M</strong>ultimodal <strong>I</strong>nterleaved <strong>R</strong>easoning with <strong>A</strong>daptive Visual Tokens), a novel framework that augments the conventional text vocabulary with continuous visual latent tokens distilled from vision foundation models. Our generated sequences seamlessly alternate between text and visual tokens, forming an interpretable interleaved multimodal reasoning chain. We further introduce Interleaved Reasoning Policy Optimization (IRPO), which incentivizes the model to <strong>actively select task-relevant visual tokens while preserving perceptual fidelity</strong>. Extensive evaluations demonstrate that MIRA significantly improves spatial and functional reasoning capabilities across diverse vision-centric benchmarks.</p>
+    </section>
+
+
+    <section id="method" class="section container">
+      <h2>Method</h2>
+      <p class="section-description prose-width">A two-stage training pipeline teaches MIRA to represent visual information and to use it adaptively during reasoning.</p>
+      <figure>
+        <button class="figure-button" data-zoom="assets/method.png" aria-label="Enlarge the MIRA training framework">
+          <img src="assets/method.png" width="3000" height="1413" alt="Two-stage training framework: interleaved supervised fine-tuning aligns visual tokens with vision foundation model representations, followed by IRPO with token selection rewards and visual alignment." loading="lazy">
+          <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+        </button>
+        <figcaption><strong>Overview of MIRA.</strong> Interleaved SFT learns visual representations alongside text reasoning. Interleaved Reasoning Policy Optimization (IRPO) encourages task-relevant token selection while preserving perceptual fidelity.</figcaption>
+      </figure>
+      <div class="method-description prose-width">
+        <p><strong>Stage 1: Interleaved SFT.</strong> Supervised fine-tuning teaches the model to interleave text with continuous visual tokens. Alignment objectives connect these tokens to segmentation, depth, and DINO representations.</p>
+        <p><strong>Stage 2: Interleaved Reasoning Policy Optimization.</strong> IRPO reinforces adaptive visual token usage through token selection rewards and visual alignment, guiding the model toward useful visual evidence for each task.</p>
+      </div>
+    </section>
+
+    <section id="results" class="section container">
+      <h2>Quantitative Results</h2>
+      <p class="section-description prose-width">We evaluate MIRA on vision-centric benchmarks covering spatial reasoning, fine-grained perception, and high-resolution visual understanding.</p>
+      <figure class="results-figure">
+        <button class="figure-button" data-zoom="assets/performance.png" aria-label="Enlarge the quantitative results table">
+          <img src="assets/performance.png" width="881" height="503" alt="Benchmark comparison. MIRA achieves a reported average of 76.5 ± 0.2, compared with 69.1 for Qwen2.5-VL-7B, 72.4 for CoVT, and 74.0 for CrystaL." loading="lazy">
+          <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+        </button>
+        <figcaption><strong>Comparison with existing methods.</strong> MIRA achieves a reported average score of <strong>76.5 ± 0.2</strong>. Avg. is computed over V*, BLINK, CV-Bench (2D, 3D), and HRBench (4K, 8K). Bold and underlined values in the figure denote the best and second-best results, respectively.</figcaption>
+      </figure>
+    </section>
+    <section id="qualitative-results" class="section container">
+      <h2>Qualitative Results</h2>
+      <p class="section-description prose-width">MIRA learns <strong>when to invoke visual tokens</strong> and <strong>which representations to use</strong> for the current task. Segmentation, depth, and DINO features can be selected and interleaved with text as the reasoning unfolds.</p>
+      <div class="usage-examples" aria-label="Visual token choices in the illustrated examples">
+        <div><h3>Object counting</h3><p><code class="segmentation">&lt;segmentation&gt;</code></p><p>Identify objects and inspect their actions.</p></div>
+        <div><h3>Depth estimation</h3><p><code class="depth">&lt;depth&gt;</code></p><p>Compare relative distances in the scene.</p></div>
+        <div><h3>Fine-grained recognition</h3><p><code class="segmentation">&lt;segmentation&gt;</code> <code class="dino">&lt;dino&gt;</code></p><p>Locate subjects and examine visual details.</p></div>
+      </div>
+      <figure>
+        <button class="figure-button" data-zoom="assets/examples.webp" aria-label="Enlarge the adaptive visual token usage examples">
+          <img src="assets/examples.webp" width="2442" height="1212" alt="Three reasoning traces demonstrate task-dependent token choices: segmentation for counting skiers, depth for a distance comparison, and segmentation with DINO features for recognizing cowboy hats." loading="lazy">
+          <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+        </button>
+        <figcaption><strong>Qualitative examples.</strong> The visual token choices vary with the task. MIRA uses segmentation for object counting (left), depth for spatial comparison (middle), and segmentation together with DINO features for fine-grained recognition (right).</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="footer prose-width"><p>This project is built upon <a href="https://github.com/Wakals/CoVT">CoVT</a>. We thank the authors for making their code publicly available.</p><a href="#main">Back to top ↑</a></footer>
+  <dialog id="figure-dialog" aria-label="Enlarged research figure"><div class="dialog-toolbar"><p>Research figure <span>Scroll to inspect · Esc to close</span></p><button id="close-dialog" aria-label="Close enlarged figure">Close ×</button></div><div class="dialog-body"><img id="enlarged-figure" alt=""></div></dialog>
+</body>
+</html>
