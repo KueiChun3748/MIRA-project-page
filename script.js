@@ -21,3 +21,25 @@ dialog.addEventListener('close', () => {
   document.body.classList.remove('dialog-open');
   lastTrigger?.focus({ preventScroll: true });
 });
+
+const bibtex = document.querySelector('#bibtex');
+const copyButton = document.querySelector('#copy-bibtex');
+const copyStatus = document.querySelector('#copy-status');
+let statusTimer;
+
+copyButton.hidden = false;
+copyButton.addEventListener('click', async () => {
+  clearTimeout(statusTimer);
+  try {
+    await navigator.clipboard.writeText(bibtex.textContent);
+    copyStatus.textContent = 'Copied!';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(bibtex);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = 'Text selected. Use your device’s Copy command.';
+  }
+  statusTimer = setTimeout(() => { copyStatus.textContent = ''; }, 5000);
+});
